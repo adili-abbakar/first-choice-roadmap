@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>First Choice DCMS — Development Roadmap</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#697586;--line:#e5e9f0;--nav:#101827;--nav2:#1b293d;--accent:#2477e8;--accent-soft:#eaf2ff;--green:#16845b;--amber:#b7791f;--shadow:0 8px 28px rgba(24,39,75,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:var(--nav);color:#e7edf7;padding:24px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;gap:12px;align-items:center;padding:0 8px}.brand-mark{width:42px;height:42px;border-radius:12px;background:#eaf2ff;color:#1455a5;display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;font-size:14px;letter-spacing:.04em}.brand small{color:#9eacc0;font-size:11px}.nav-label{color:#8392a9;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.13em;padding:0 10px;margin-bottom:8px}.nav button{display:flex;align-items:center;gap:11px;width:100%;border:0;background:transparent;color:#bac6d7;text-align:left;padding:11px 12px;border-radius:9px;margin:3px 0}.nav button.active,.nav button:hover{background:var(--nav2);color:#fff}.nav .ico{width:20px;text-align:center}.side-note{margin-top:auto;padding:14px;border:1px solid #344258;border-radius:12px;color:#aebbd0;font-size:12px}.side-note b{color:#fff;display:block;margin-bottom:4px}
+main{min-width:0;padding:30px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.topbar h1{font-size:25px;margin:3px 0 0;letter-spacing:-.04em}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 13px;font-size:13px;font-weight:650}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.danger{color:#b42318}.hero{background:linear-gradient(120deg,#14243a,#203c5c);color:#fff;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:20px}.hero h2{font-size:24px;line-height:1.2;margin:7px 0 9px;letter-spacing:-.04em}.hero p{margin:0;color:#c5d2e2;max-width:690px}.hero-tag{display:inline-flex;border:1px solid #5d7695;border-radius:99px;padding:5px 10px;font-size:10px;letter-spacing:.1em;font-weight:800;color:#dbeafe}.hero-stat{text-align:right;min-width:140px}.hero-stat strong{font-size:35px;display:block;line-height:1.1}.hero-stat span{font-size:12px;color:#c5d2e2}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 2px 8px rgba(20,35,60,.025)}.metric-label{color:var(--muted);font-size:12px}.metric-value{font-size:23px;font-weight:800;margin-top:4px;letter-spacing:-.03em}.metric-sub{color:var(--muted);font-size:11px;margin-top:3px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 13px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.025em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.phase-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:.15s}.phase-card:hover{border-color:#a9c8f4;transform:translateY(-1px)}.phase-top{display:flex;justify-content:space-between;gap:10px}.phase-no{font-size:10px;color:var(--accent);font-weight:850;letter-spacing:.12em}.phase-card h3{font-size:16px;margin:5px 0}.phase-card p{font-size:12px;color:var(--muted);margin:0 0 13px}.price{font-weight:800;font-size:15px;white-space:nowrap}.bar{height:7px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--accent);border-radius:20px;width:0;transition:width .2s}.phase-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:8px}
+.view{display:none}.view.active{display:block}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;flex-wrap:wrap}.filters{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;padding:7px 11px;border-radius:99px;font-size:12px;color:var(--muted)}.chip.active{background:var(--accent-soft);border-color:#c8dcfb;color:#1558a6;font-weight:700}.phase-section{background:#fff;border:1px solid var(--line);border-radius:15px;margin:14px 0;overflow:hidden}.phase-header{padding:18px 20px;background:#fbfcfe;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center}.phase-header h3{margin:2px 0;font-size:17px}.phase-header p{margin:0;color:var(--muted);font-size:12px}.milestone{padding:17px 20px;border-bottom:1px solid var(--line)}.milestone:last-child{border-bottom:0}.mile-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.mile-head h4{margin:0;font-size:14px}.mile-head p{margin:3px 0 0;color:var(--muted);font-size:12px}.badge{font-size:10px;font-weight:800;letter-spacing:.04em;padding:4px 8px;border-radius:99px;background:#f0f3f7;color:#667085;white-space:nowrap}.badge.done{background:#e6f6ef;color:#087443}.tasks{margin-top:13px;display:grid;gap:8px}.task{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;background:#fafbfd}.task:hover{background:#f3f7fd}.task input{margin-top:4px;width:16px;height:16px;accent-color:var(--accent);flex:0 0 auto}.task label{font-size:13px;cursor:pointer;flex:1}.task small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.task.checked label{text-decoration:line-through;color:#8993a2}.accept{margin-top:12px;border-left:3px solid #c5d8f4;padding:8px 11px;background:#f5f8fd;border-radius:0 7px 7px 0;font-size:12px;color:#475467}.accept b{color:#1d4f91}.notice{padding:14px 16px;background:#fff8e8;border:1px solid #f4dfae;border-radius:11px;color:#765319;font-size:12px;margin:18px 0}.test-group{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;margin:12px 0}.test-group h3{margin:0 0 10px;font-size:15px}.muted{color:var(--muted)}.empty{padding:28px;text-align:center;color:var(--muted)}footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px}.brand{padding:3px}.nav{display:flex;gap:5px;overflow:auto}.nav-label,.side-note{display:none}.nav button{white-space:nowrap;width:auto;margin:0;padding:9px}.nav button span:last-child{display:none}main{padding:20px 15px 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{padding:20px;display:block}.hero-stat{text-align:left;margin-top:18px}.phase-grid{grid-template-columns:1fr}.topbar{align-items:flex-start}.topbar h1{font-size:21px}.actions .btn{padding:8px}.phase-header{padding:15px}.milestone{padding:14px}.mile-head{display:block}.badge{display:inline-block;margin-top:7px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">FC</div><div><strong>FIRST CHOICE DCMS</strong><small>DEVELOPMENT TRACKER</small></div></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <button class="active" data-view="overview"><span class="ico">▦</span><span>Overview</span></button>
+    <button data-view="roadmap"><span class="ico">☷</span><span>Full roadmap</span></button>
+    <button data-view="testing"><span class="ico">✓</span><span>Testing checklist</span></button>
+  </nav></div>
+  <div class="side-note"><b>Progress saved locally</b>Your checklist is stored in this browser. Export a backup regularly, especially before changing devices or clearing browser data.</div>
+</aside>
+<main>
+  <header class="topbar"><div><div class="eyebrow">PROJECT WORKSPACE</div><h1 id="pageTitle">Development overview</h1></div><div class="actions"><button class="btn" id="exportBtn">↧ Export progress</button><button class="btn" id="importBtn">↥ Import</button><input id="importFile" type="file" accept="application/json" hidden><button class="btn danger" id="resetBtn">Reset</button></div></header>
+  <section id="overview" class="view active">
+    <div class="hero"><div><span class="hero-tag">OFFICIAL PROJECT ROADMAP</span><h2>Build it carefully.<br>Verify every checkpoint.</h2><p>A practical implementation guide for the First Choice Diagnostic Centre Management System. Work through the phases, complete each checkpoint and test each workflow before moving forward.</p></div><div class="hero-stat"><strong id="heroPercent">0%</strong><span>overall completion</span></div></div>
+    <div class="grid">
+      <div class="card"><div class="metric-label">Total checkpoints</div><div class="metric-value" id="totalTasks">0</div><div class="metric-sub">Across all four phases</div></div>
+      <div class="card"><div class="metric-label">Completed</div><div class="metric-value" id="doneTasks">0</div><div class="metric-sub">Marked as complete</div></div>
+      <div class="card"><div class="metric-label">Remaining</div><div class="metric-value" id="remainingTasks">0</div><div class="metric-sub">Still to be completed</div></div>
+      <div class="card"><div class="metric-label">Agreed phase budget</div><div class="metric-value">₦700,000</div><div class="metric-sub">₦150k + ₦200k + ₦200k + ₦150k</div></div>
+    </div>
+    <div class="section-head"><div><h2>Phase journey</h2><p>Select a phase to open its milestones and checkpoints.</p></div></div>
+    <div class="phase-grid" id="phaseCards"></div>
+    <div class="notice"><b>Important scope note:</b> This is your internal development roadmap, not a promise that every external service is included at no extra cost. SMS credits, WhatsApp/API charges, server hardware, UPS, networking and paid third-party services are separate client expenses. Confirm the exact sharing method and deployment environment before implementation.</div>
+  </section>
+  <section id="roadmap" class="view">
+    <div class="section-head"><div><h2>Full development roadmap</h2><p>Complete checkpoints in order. Each milestone has a definition of done.</p></div></div>
+    <div class="toolbar"><div class="filters" id="phaseFilters"><button class="chip active" data-filter="all">All phases</button><button class="chip" data-filter="1">Phase 1</button><button class="chip" data-filter="2">Phase 2</button><button class="chip" data-filter="3">Phase 3</button><button class="chip" data-filter="4">Phase 4</button></div><span class="muted" id="roadmapCount"></span></div>
+    <div id="roadmapContent"></div>
+  </section>
+  <section id="testing" class="view">
+    <div class="section-head"><div><h2>Final testing & acceptance</h2><p>Run these checks against the completed system before handover.</p></div></div>
+    <div class="notice">Do not mark a test complete just because a page opens. Test the full workflow using realistic sample records, multiple user roles and, where relevant, more than one device.</div>
+    <div id="testingContent"></div>
+  </section>
+  <footer><span>First Choice Diagnostic Centre · DCMS Development Roadmap</span><span>Version 1.0 · Progress stored in this browser</span></footer>
+</main>
+</div>
+<script>
+const phases = [
+{ id:1, title:"Core System & Patient Management", short:"Build the application foundation, staff access, patient records and investigation workflow.", budget:"₦150,000", milestones:[
+{title:"1.1 Project setup and technical foundation",desc:"Prepare a stable Laravel application and local development environment.",tasks:[
+["Create the Laravel project and configure environment variables safely.","Application runs locally; secrets are not committed to source control."],
+["Configure the relational database and verify the application can connect.","A migration can run and the application can read/write a test record."],
+["Set up version control, a main development branch and regular commits.","Changes can be traced and restored without destructive Git operations."],
+["Create the initial application layout, navigation and responsive design foundation.","Main layout renders correctly on desktop, tablet and phone-sized screens."],
+["Configure local asset handling and basic application error handling.","Missing routes and unexpected errors are handled without exposing sensitive details."]
+],accept:"The application starts reliably, connects to its database and has a consistent responsive shell."},
+{title:"1.2 Authentication and staff accounts",desc:"Implement individual accounts and protect the application.",tasks:[
+["Build login and logout functionality.","A valid user can sign in and sign out; invalid credentials are rejected."],
+["Create staff account management for authorized administrators.","An administrator can create, edit and deactivate staff accounts."],
+["Implement roles and permission checks for protected pages and actions.","Users cannot access pages or actions outside their assigned permissions."],
+["Add password change and a safe password recovery approach.","Password changes work and recovery does not expose existing passwords."],
+["Record essential login/logout events and enforce inactive-account restrictions.","Deactivated users cannot continue accessing protected functions."]
+],accept:"Every staff member uses an individual account, and authorization is enforced on the server—not only hidden in the interface."},
+{title:"1.3 Patient registration and records",desc:"Create the permanent patient record and visit history.",tasks:[
+["Design patient and patient-visit data structures.","One patient can have multiple visits without duplicating the patient identity."],
+["Build patient registration with automatically generated unique patient ID.","Required details are validated and each patient receives a unique identifier."],
+["Implement patient search by name, ID and telephone number.","Search returns the correct patient and handles partial matches appropriately."],
+["Support returning patients and duplicate-registration checks.","Staff are prompted to reuse a likely existing record rather than create an unnecessary duplicate."],
+["Build patient profile and investigation/visit history view.","Authorized staff can view the patient's previous visits and investigations."],
+["Add controlled demographic editing and record who made the change.","Changes are validated and traceable; sensitive records are not silently overwritten."],
+["Add printable patient registration details where required.","Printed details show the correct patient identity and centre branding."]
+],accept:"A patient can be registered once, found again and linked to multiple visits with a usable history."},
+{title:"1.4 Investigation catalogue and requests",desc:"Set up ultrasound/laboratory services, pricing and visit requests.",tasks:[
+["Create investigation categories for Ultrasound and Medical Laboratory.","Investigations are grouped under the correct department."],
+["Add, edit and deactivate investigation catalogue entries.","Authorized management can maintain the catalogue without editing code."],
+["Store editable prices and calculate totals from selected investigations.","The bill total matches the selected services and current applicable prices."],
+["Create a patient visit and attach multiple investigations to it.","One visit can contain several investigations across departments."],
+["Track investigation status from Pending through In Progress, Completed, Approved and Released.","Status transitions are visible and restricted to appropriate staff."],
+["Record requesting staff, date/time and responsible department.","Each request has traceable ownership and timestamps."]
+],accept:"Reception can select a patient, open a visit, add multiple investigations and produce a correct bill/request list."},
+{title:"1.5 Phase 1 dashboard and workflow verification",desc:"Connect the core modules into a usable reception workflow.",tasks:[
+["Build the initial dashboard with patient, visit and investigation summaries.","Dashboard figures match the underlying records for the selected period."],
+["Apply role-based navigation and page access across Phase 1 modules.","Reception, management and other roles see only authorized functions."],
+["Test the complete workflow: register patient → create visit → add investigations → calculate bill.","The workflow completes without duplicate patients, lost requests or incorrect totals."],
+["Test validation, empty states, duplicate submissions and common error cases.","Invalid data is rejected clearly and repeated submissions do not create duplicate records."]
+],accept:"The core patient and investigation workflow works end-to-end and is ready to support diagnostic reporting."}
+]},
+{ id:2, title:"Ultrasound & Laboratory Reporting", short:"Build the two diagnostic reporting workflows, review/approval and printable PDF reports.", budget:"₦200,000", milestones:[
+{title:"2.1 Shared reporting foundation",desc:"Prepare report records, references, templates and approval structure.",tasks:[
+["Design report records linked to the correct patient visit and investigation request.","A report cannot be attached to the wrong patient or unrelated request."],
+["Generate unique report reference numbers.","Every report has a unique, searchable reference."],
+["Define draft, submitted, approved and released report states.","Only permitted roles can perform each state transition."],
+["Create shared report header/footer using approved centre identity details.","Report branding, logo, address and contacts can be configured from supplied information."],
+["Define who may prepare, verify, approve and release each report.","The configured workflow prevents unauthorized self-approval where the centre requires separation."]
+],accept:"Both departments can use a consistent report lifecycle while keeping their clinical data and permissions separate."},
+{title:"2.2 Ultrasound reporting",desc:"Create ultrasound report entry and examination-specific templates.",tasks:[
+["Build the ultrasound work queue from requested ultrasound investigations.","Sonographers can find pending work and open the correct patient/request."],
+["Auto-populate patient identity, examination and date from the visit.","Staff do not need to retype core patient details."],
+["Create editable clinical information, findings and impression fields.","The report supports the centre's agreed reporting structure."],
+["Support measurements and observations.","Measurements can be entered, saved and displayed accurately."],
+["Create initial templates for obstetric, pelvic, abdominal, renal and other agreed scans.","Templates are editable and do not require major redevelopment to update."],
+["Save drafts and allow authorized corrections before approval.","Drafts can be reopened; released reports are not silently edited."],
+["Implement approval and report release.","Only authorized personnel can approve and release a report."],
+["Generate professional printable/downloadable ultrasound PDF.","PDF includes patient details, report reference, findings, impression and reporting/approval identity."]
+],accept:"A requested ultrasound can be completed, reviewed, approved, released and printed as a correctly linked PDF report."},
+{title:"2.3 Laboratory reporting",desc:"Create laboratory result entry, reference ranges and verification.",tasks:[
+["Build the laboratory work queue from requested laboratory investigations.","Laboratory staff see the correct pending tests."],
+["Create laboratory test definitions with units and reference ranges.","Each configured test can carry its applicable unit and reference range."],
+["Support numerical and qualitative result entry.","Both result types can be stored and displayed without data loss."],
+["Create editable laboratory report templates.","Authorized users can maintain the agreed report formats."],
+["Save drafts and permit correction before verification/approval.","Unverified results remain clearly marked as drafts or pending."],
+["Implement result verification and authorization.","Only permitted laboratory personnel can verify/approve results."],
+["Generate professional printable/downloadable laboratory PDF.","PDF shows patient details, test, result, units, reference ranges, date and authorized personnel."],
+["Ensure abnormal-value interpretation is not invented by the software.","No automatic clinical interpretation is shown unless validated rules are explicitly configured and approved."]
+],accept:"Laboratory results can be entered, verified, approved and printed with correct units and reference ranges."},
+{title:"2.4 Report retrieval and department testing",desc:"Make completed reports easy to retrieve and verify department separation.",tasks:[
+["Build report search by patient, report reference, date and department.","Authorized users can retrieve the intended report reliably."],
+["Display report status and report history in the patient record.","Staff can distinguish drafts from approved/released reports."],
+["Test unauthorized access to ultrasound and laboratory reports.","Users cannot view or alter reports outside their permissions."],
+["Test report correction and re-release rules with management.","The approved amendment process preserves traceability."],
+["Test PDF layout on screen and standard printers.","Patient details and report content are not clipped or unreadable."]
+],accept:"Both reporting departments work independently, and reports remain linked, searchable and protected."}
+]},
+{ id:3, title:"Finance & Administration", short:"Implement payments, receipts, expenses, daily closing, financial reports and referrals.", budget:"₦200,000", milestones:[
+{title:"3.1 Patient payments and balances",desc:"Record manual payments against patient visits and investigations.",tasks:[
+["Design payment records linked to patient visits and relevant bills.","Payments can be traced to the correct visit and bill."],
+["Support cash, POS, bank transfer and other approved payment methods.","Each payment stores its method and transaction details where applicable."],
+["Support full and partial payments and calculate outstanding balances.","Balance calculations remain correct after multiple payments."],
+["Generate unique payment references and printable receipts.","Every receipt identifies the payment and patient/visit correctly."],
+["Record the staff member responsible for each payment.","Payment ownership is traceable."],
+["Implement controlled financial adjustments rather than silent deletion/editing.","Authorized adjustments retain an explanation and traceable history."],
+["Test duplicate payment submission and transaction consistency.","A repeated request cannot accidentally record the same payment twice."]
+],accept:"Staff can record payments, issue receipts and see accurate balances without an online payment gateway."},
+{title:"3.2 Expense management",desc:"Record and review operational expenses.",tasks:[
+["Create expense categories and expense entry form.","Authorized users can record description, category, amount, date and method."],
+["Record responsible staff member and optional supporting remarks/attachment.","Each expense has enough information for management review."],
+["Implement expense search and date/category filters.","Management can find expenses for a selected period."],
+["Add expense export or inclusion in financial summaries.","Exported totals match stored expense records."]
+],accept:"Expenses are recorded consistently and included in the correct financial summaries."},
+{title:"3.3 Financial dashboard and daily closing",desc:"Provide management with accurate daily figures and preserved closing records.",tasks:[
+["Build daily income breakdown by ultrasound and laboratory.","Department totals reconcile with the underlying payment records."],
+["Show cash, POS, transfer, outstanding balances and expenses separately.","Payment methods and balances are not mixed or double-counted."],
+["Calculate revenue, expenses and net daily balance using agreed rules.","Management approves the calculation definitions before release."],
+["Build daily closing report with patient, investigation, payment and staff summaries.","The closing report contains the fields required by the SRS."],
+["Export daily closing report to PDF and Excel.","Both exports show matching figures and readable formatting."],
+["Implement finalization/locking of a closing report.","Finalized reports cannot be changed through ordinary editing; corrections follow an authorized process."],
+["Build date-range financial summaries for weekly, monthly and annual review.","Filters return correct totals for the selected periods."]
+],accept:"Management can reconcile daily figures, export a closing report and preserve the finalized record."},
+{title:"3.4 Referral management",desc:"Track referring facilities, doctors and related patient visits.",tasks:[
+["Create referring facility and referring doctor records.","Facilities and doctors can be maintained without unnecessary duplication."],
+["Link referral source to the relevant patient visit.","Referral statistics are based on actual linked visits."],
+["Build referral search and statistics by facility, doctor and date.","Management can review referral counts for selected periods."],
+["Provide daily, monthly and annual referral report exports.","Referral reports match the linked visit records."],
+["Record approved referral-related payments separately where applicable.","Such records are clearly distinguished and permission-controlled."]
+],accept:"Referral sources can be registered, linked to visits and summarized accurately."},
+{title:"3.5 Financial and administrative verification",desc:"Verify permissions and reconcile the main administrative workflows.",tasks:[
+["Test receptionist payment permissions against finance/management permissions.","Users cannot perform unauthorized adjustments or view restricted summaries."],
+["Reconcile sample bills, payments, balances, expenses and closing totals manually.","System calculations match independently checked expected values."],
+["Test finalized closing report protection and adjustment history.","Historical closing figures remain traceable after finalization."],
+["Test PDF/Excel exports for financial and referral reports.","Exports contain correct date ranges, totals and centre identity."]
+],accept:"Financial records reconcile, access is controlled and daily closing records are protected."}
+]},
+{ id:4, title:"Integrations, Security & Deployment", short:"Complete approved sharing/notifications, backups, security, LAN deployment, training and handover.", budget:"₦150,000", milestones:[
+{title:"4.1 WhatsApp report sharing",desc:"Implement the agreed secure sharing approach for finalized reports.",tasks:[
+["Confirm with the centre whether click-to-share, secure link or official WhatsApp integration is required.","The exact method, limitations and any recurring charges are approved before coding."],
+["Capture and enforce patient consent before sharing a report.","Staff cannot share a report through the system without the required consent record."],
+["Restrict sharing to finalized reports and authorized staff.","Draft reports and unauthorized users cannot initiate sharing."],
+["Implement the agreed sharing flow without exposing public report URLs.","The selected method protects patient report confidentiality."],
+["Record who shared which report, when and through which method.","A share history is available to authorized management."]
+],accept:"The approved sharing workflow works and protects patient information; any provider/API fees are funded by the centre."},
+{title:"4.2 SMS notifications",desc:"Connect an external SMS gateway for approved administrative messages.",tasks:[
+["Select and obtain the centre's SMS gateway account/API credentials.","The account belongs to the centre and its pricing/terms are understood."],
+["Store credentials securely in server configuration, not source code.","Credentials are not exposed in the browser or committed to the repository."],
+["Implement configurable approved message templates.","Management can maintain messages without exposing diagnostic findings."],
+["Send test notifications and handle provider failures.","Success/failure is recorded and failed messages can be identified."],
+["Maintain notification history and respect internet/provider availability.","The core application continues to work if SMS service or internet is unavailable."]
+],accept:"SMS can be sent through the configured provider, with delivery attempts recorded; SMS credits are a client expense."},
+{title:"4.3 Security and audit trail",desc:"Harden access to patient, report and financial information.",tasks:[
+["Review role permissions across every module and sensitive action.","Server-side authorization is checked for pages, downloads and write operations."],
+["Configure session timeout and secure password handling.","Inactive sessions expire and passwords are never stored in plain text."],
+["Protect sensitive actions with validation and appropriate confirmation.","Critical changes cannot be triggered accidentally or through malformed requests."],
+["Record required audit events for patient edits, financial adjustments, approvals and report sharing.","Logs identify actor, action, record and time without storing passwords or unnecessary sensitive content."],
+["Configure encrypted communication for supported LAN access where feasible.","Credentials and patient information are not sent over an unprotected network connection in the deployed setup."],
+["Review error handling and production configuration.","Debug output and stack traces are not exposed to ordinary users."]
+],accept:"Sensitive operations are permission-protected and important changes can be traced."},
+{title:"4.4 Backup and recovery",desc:"Protect the centre from loss of its central database.",tasks:[
+["Configure automatic daily database backup.","A scheduled backup is created without manual intervention."],
+["Configure backup to an external storage destination.","Backups are not kept only on the same disk as the live database."],
+["Set a retention policy agreed with the centre.","Old backups are rotated according to an agreed storage policy."],
+["Verify backup files and record backup status/failures.","A backup is checked for successful completion, not merely file existence."],
+["Perform a test restoration to a safe test database/environment.","The centre can recover usable records from a backup."],
+["Document who is responsible for checking storage and replacing failed media.","Operational backup responsibility is clear."]
+],accept:"A verified backup exists outside the primary storage and a restoration test has succeeded."},
+{title:"4.5 LAN deployment and offline operation",desc:"Install the application on the centre's server and test access over its local network.",tasks:[
+["Inspect/confirm server computer, operating system, storage and network equipment.","Deployment requirements are checked before installation."],
+["Configure the production web server, application runtime and database.","The app starts reliably as a managed service after server restart."],
+["Assign a stable local network address/name and configure staff browser access.","Authorized devices on the LAN can reach the application consistently."],
+["Configure firewall and restrict database access to the required services/devices.","The database is not unnecessarily exposed to the wider network."],
+["Test core workflows with internet disconnected.","Patient registration, requests, reporting, payments and local reports continue to work."],
+["Test simultaneous use from multiple staff devices.","Concurrent work does not corrupt or overwrite unrelated records."],
+["Verify printing and responsive layouts on centre devices.","Common computers, tablets and supported phones can use the system."]
+],accept:"The centre can use the application over its LAN and core operations continue during internet outages."},
+{title:"4.6 Final acceptance, training and handover",desc:"Prepare the system and centre staff for day-to-day operation.",tasks:[
+["Run the full final testing checklist and resolve critical/high-severity defects.","All mandatory acceptance tests pass or have a documented agreed exception."],
+["Obtain final logo, address, contact details and approved document formats.","Production reports and receipts use the centre's approved identity."],
+["Prepare installation/configuration guide and user manual.","A responsible person can follow the documentation for routine tasks."],
+["Train staff by role using realistic sample workflows.","Reception, diagnostic, finance and management staff can complete their tasks."],
+["Hand over source code, database documentation and deployment information securely.","The centre receives the agreed deliverables and access details."],
+["Record final acceptance date and start the agreed defect-support period.","Support scope and start date are documented."]
+],accept:"The centre has a deployed system, trained users, documentation, source code and a completed handover."}
+]}
+];
+
+const finalTests = [
+{title:"Core access and patient workflow",items:[
+"Staff can sign in with individual accounts and sign out.",
+"Inactive accounts are blocked and permissions are enforced server-side.",
+"New patients receive unique IDs and existing patients can be found.",
+"Duplicate patient registration is appropriately prevented or flagged.",
+"One patient can have multiple visits and investigation requests.",
+"Multiple staff can use the application simultaneously without data corruption."
+]},
+{title:"Diagnostic reporting",items:[
+"Ultrasound requests can be prepared, corrected, approved and released.",
+"Laboratory requests support numerical and qualitative results.",
+"Laboratory units and reference ranges display correctly.",
+"Reports show the correct patient, examination date, reference and authorized personnel.",
+"Draft reports cannot be shared or treated as released reports.",
+"PDF reports print correctly and are linked to the correct patient."
+]},
+{title:"Finance and administration",items:[
+"Cash, POS and transfer payments can be recorded correctly.",
+"Partial payments and outstanding balances calculate correctly.",
+"Receipts have unique references and correct patient/visit details.",
+"Financial adjustments are permission-controlled and traceable.",
+"Expenses are included in the correct date range and summaries.",
+"Daily closing totals reconcile and finalized reports are protected.",
+"Referral records and referral summaries match linked patient visits."
+]},
+{title:"Security, integrations and operations",items:[
+"Unauthorized users cannot access restricted patient, report or financial data.",
+"Audit history records required sensitive actions without exposing credentials.",
+"WhatsApp sharing follows the approved method and requires consent.",
+"SMS provider failures are identifiable and core operations remain available.",
+"Core functions work with internet disconnected.",
+"Daily backup runs and a restoration from backup has been tested.",
+"Staff devices can access the system over the centre's LAN.",
+"User manual, installation guide, source code and training are handed over."
+]}
+];
+
+const STORE="firstChoiceDcmsRoadmap_v1";
+let completed=loadProgress(), filter="all";
+function loadProgress(){try{return JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){return {}}}
+function save(){localStorage.setItem(STORE,JSON.stringify(completed));renderStats()}
+function allTaskIds(){let ids=[];phases.forEach(p=>p.milestones.forEach((m,mi)=>m.tasks.forEach((t,ti)=>ids.push(`p${p.id}m${mi}t${ti}`))));finalTests.forEach((g,gi)=>g.items.forEach((t,ti)=>ids.push(`test${gi}t${ti}`)));return ids}
+function stats(){let ids=allTaskIds(),done=ids.filter(x=>completed[x]).length;return {total:ids.length,done,percent:ids.length?Math.round(done/ids.length*100):0}}
+function renderStats(){let s=stats();document.getElementById("heroPercent").textContent=s.percent+"%";document.getElementById("totalTasks").textContent=s.total;document.getElementById("doneTasks").textContent=s.done;document.getElementById("remainingTasks").textContent=s.total-s.done;
+document.querySelectorAll("[data-phase-progress]").forEach(el=>{let p=phases.find(x=>x.id===Number(el.dataset.phaseProgress));let a=phaseStats(p);el.textContent=`${a.done}/${a.total} checkpoints`;let bar=document.querySelector(`[data-phase-bar="${p.id}"]`);if(bar)bar.style.width=a.percent+"%";let card=document.querySelector(`[data-phase-card="${p.id}"]`);if(card){let status=card.querySelector(".phase-status");if(status)status.textContent=a.percent===100?"Complete":a.percent===0?"Not started":"In progress"}})}
+function phaseStats(p){let total=0,done=0;p.milestones.forEach((m,mi)=>m.tasks.forEach((t,ti)=>{total++;if(completed[`p${p.id}m${mi}t${ti}`])done++}));return {total,done,percent:total?Math.round(done/total*100):0}}
+function renderCards(){document.getElementById("phaseCards").innerHTML=phases.map(p=>{let a=phaseStats(p);return `<article class="phase-card" data-phase-card="${p.id}" onclick="showRoadmap(${p.id})"><div class="phase-top"><div><div class="phase-no">PHASE 0${p.id}</div><h3>${p.title}</h3></div><div class="price">${p.budget}</div></div><p>${p.short}</p><div class="bar"><i data-phase-bar="${p.id}" style="width:${a.percent}%"></i></div><div class="phase-foot"><span data-phase-progress="${p.id}">${a.done}/${a.total} checkpoints</span><span class="phase-status">${a.percent===100?"Complete":a.percent===0?"Not started":"In progress"}</span></div></article>`}).join("");renderStats()}
+function renderRoadmap(){let list=filter==="all"?phases:phases.filter(p=>p.id===Number(filter));document.getElementById("roadmapContent").innerHTML=list.map(p=>{let a=phaseStats(p);return `<section class="phase-section"><div class="phase-header"><div><div class="phase-no">PHASE 0${p.id} · ${p.budget}</div><h3>${p.title}</h3><p>${p.short}</p></div><div style="min-width:110px;text-align:right"><b>${a.percent}%</b><div class="bar" style="margin-top:7px"><i style="width:${a.percent}%"></i></div></div></div>${p.milestones.map((m,mi)=>{let d=m.tasks.filter((t,ti)=>completed[`p${p.id}m${mi}t${ti}`]).length;return `<div class="milestone"><div class="mile-head"><div><h4>${m.title}</h4><p>${m.desc}</p></div><span class="badge ${d===m.tasks.length?"done":""}">${d}/${m.tasks.length} done</span></div><div class="tasks">${m.tasks.map((t,ti)=>{let id=`p${p.id}m${mi}t${ti}`,on=!!completed[id];return `<div class="task ${on?"checked":""}"><input type="checkbox" id="${id}" ${on?"checked":""} onchange="toggleTask('${id}',this.checked)"><label for="${id}">${t[0]}<small>Done when: ${t[1]}</small></label></div>`}).join("")}</div><div class="accept"><b>Milestone complete when:</b> ${m.accept}</div></div>`}).join("")}</section>`}).join("");document.getElementById("roadmapCount").textContent=`${list.length} phase${list.length===1?"":"s"} shown`}
+function renderTests(){document.getElementById("testingContent").innerHTML=finalTests.map((g,gi)=>`<div class="test-group"><h3>${g.title}</h3><div class="tasks">${g.items.map((t,ti)=>{let id=`test${gi}t${ti}`,on=!!completed[id];return `<div class="task ${on?"checked":""}"><input type="checkbox" id="${id}" ${on?"checked":""} onchange="toggleTask('${id}',this.checked)"><label for="${id}">${t}</label></div>`}).join("")}</div></div>`).join("")}
+function toggleTask(id,val){completed[id]=val;save();renderCards();renderRoadmap();renderTests()}
+function showRoadmap(id){switchView("roadmap");filter=id?String(id):"all";document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));renderRoadmap();window.scrollTo({top:0,behavior:"smooth"})}
+function switchView(name){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));document.getElementById("pageTitle").textContent={overview:"Development overview",roadmap:"Full development roadmap",testing:"Testing checklist"}[name]}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));renderRoadmap()}));
+document.getElementById("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify({project:"First Choice DCMS",version:1,exportedAt:new Date().toISOString(),completed},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="first-choice-dcms-progress-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!d.completed||typeof d.completed!=="object")throw Error();completed=d.completed;save();renderCards();renderRoadmap();renderTests();alert("Progress imported successfully.")}catch(err){alert("That file is not a valid First Choice DCMS progress backup.")}e.target.value=""};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Reset all saved roadmap progress in this browser? Export a backup first if you may need it.")){completed={};save();renderCards();renderRoadmap();renderTests()}};
+renderCards();renderRoadmap();renderTests();
+</script>
+</body>
+</html>
